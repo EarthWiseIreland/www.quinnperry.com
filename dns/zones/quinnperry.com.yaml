@@ -1,0 +1,59 @@
+---
+# Desired state for quinnperry.com.
+# Mirrors live SiteGround DNS records (captured 12 Dec 2026).
+
+'':
+  - ttl: 14400
+    type: A
+    values:
+      - 104.198.14.52
+  - ttl: 86400
+    type: MX
+    values:
+      - exchange: mx10.antispam.mailspamprotection.com.
+        preference: 10
+      - exchange: mx20.antispam.mailspamprotection.com.
+        preference: 20
+      - exchange: mx30.antispam.mailspamprotection.com.
+        preference: 30
+  - ttl: 14400
+    type: TXT
+    values:
+      - v=spf1 +a +mx +a:esm26.siteground.biz  include:quinnperry.com.spf.auto.dnssmarthost.net ~all
+'_dmarc':
+  ttl: 86400
+  type: TXT
+  values:
+    - v=DMARC1\; p=none\; aspf=r\; adkim=r\;
+'autoconfig':
+  ttl: 14400
+  type: A
+  values:
+    - 35.214.251.45
+'autodiscover':
+  ttl: 14400
+  type: A
+  values:
+    - 35.214.251.45
+'ftp':
+  ttl: 14400
+  type: CNAME
+  value: quinnperry.com.
+'mail':
+  ttl: 14400
+  type: CNAME
+  value: quinnperry.com.
+'ssh':
+  ttl: 86400
+  type: A
+  values:
+    - 35.214.251.45
+'webmail':
+  ttl: 14400
+  type: A
+  values:
+    - 35.214.251.45
+www:
+  ttl: 14400
+  type: CNAME
+  value: quinn-perry-construction.netlify.app.
