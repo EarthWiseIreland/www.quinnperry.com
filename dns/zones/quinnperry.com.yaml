@@ -1,10 +1,12 @@
 ---
 # Desired state for quinnperry.com.
-# Website: apex and www point at GitHub Pages (cutover 12 Dec 2026, Netlify project deleted).
+# Website: apex and www point at GitHub Pages (cutover 12 Dec 2026; Netlify project deleted).
 # Email records are unchanged from the SiteGround-era zone and must stay as-is:
-# MX (Mailspamprotection), SPF, DMARC, autodiscover/autoconfig/webmail/ssh (SiteGround IP).
+#   MX (Mailspamprotection), DMARC, autodiscover/autoconfig/webmail/ssh (SiteGround IP).
 # info@quinnperry.com is forwarded by SiteGround to quinn.perry3@gmail.com (see repo issue #1).
-# SPF apex '+a' is kept as an explicit ip4 for the old apex address so GitHub IPs are not authorised to send mail.
+# SPF: apex '+a' replaced with ip4:104.198.14.52 (the old apex address) so GitHub IPs are not authorised to send mail.
+# mail/ftp are CNAMEs to the apex and so now follow it to GitHub. Neither is an active mail server.
+# Cloudflare auto-ttl is enabled on every record to match the live zone.
 
 '':
   - ttl: 300
@@ -14,6 +16,9 @@
       - 185.199.109.153
       - 185.199.110.153
       - 185.199.111.153
+    octodns:
+      cloudflare:
+        auto-ttl: true
   - ttl: 300
     type: MX
     values:
@@ -23,44 +28,74 @@
         preference: 20
       - exchange: mx30.antispam.mailspamprotection.com.
         preference: 30
+    octodns:
+      cloudflare:
+        auto-ttl: true
   - ttl: 300
     type: TXT
     values:
       - v=spf1 ip4:104.198.14.52 +mx +a:esm26.siteground.biz  include:quinnperry.com.spf.auto.dnssmarthost.net ~all
+    octodns:
+      cloudflare:
+        auto-ttl: true
 '_dmarc':
   ttl: 300
   type: TXT
   values:
     - v=DMARC1\; p=none\; aspf=r\; adkim=r\;
+  octodns:
+    cloudflare:
+      auto-ttl: true
 'autoconfig':
   ttl: 300
   type: A
   values:
     - 35.214.251.45
+  octodns:
+    cloudflare:
+      auto-ttl: true
 'autodiscover':
   ttl: 300
   type: A
   values:
     - 35.214.251.45
+  octodns:
+    cloudflare:
+      auto-ttl: true
 'ftp':
   ttl: 300
   type: CNAME
   value: quinnperry.com.
+  octodns:
+    cloudflare:
+      auto-ttl: true
 'mail':
   ttl: 300
   type: CNAME
   value: quinnperry.com.
+  octodns:
+    cloudflare:
+      auto-ttl: true
 'ssh':
   ttl: 300
   type: A
   values:
     - 35.214.251.45
+  octodns:
+    cloudflare:
+      auto-ttl: true
 'webmail':
   ttl: 300
   type: A
   values:
     - 35.214.251.45
-www:
+  octodns:
+    cloudflare:
+      auto-ttl: true
+'www':
   ttl: 300
   type: CNAME
   value: earthwiseireland.github.io.
+  octodns:
+    cloudflare:
+      auto-ttl: true
