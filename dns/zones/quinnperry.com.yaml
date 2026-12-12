@@ -9,17 +9,20 @@
 # Cloudflare auto-ttl is enabled on every record to match the live zone.
 
 '':
-  - ttl: 300
+  - octodns:
+      cloudflare:
+        auto-ttl: true
+    ttl: 300
     type: A
     values:
       - 185.199.108.153
       - 185.199.109.153
       - 185.199.110.153
       - 185.199.111.153
-    octodns:
+  - octodns:
       cloudflare:
         auto-ttl: true
-  - ttl: 300
+    ttl: 300
     type: MX
     values:
       - exchange: mx10.antispam.mailspamprotection.com.
@@ -28,74 +31,71 @@
         preference: 20
       - exchange: mx30.antispam.mailspamprotection.com.
         preference: 30
-    octodns:
+  - octodns:
       cloudflare:
         auto-ttl: true
-  - ttl: 300
+    ttl: 300
     type: TXT
     values:
       - v=spf1 ip4:104.198.14.52 +mx +a:esm26.siteground.biz  include:quinnperry.com.spf.auto.dnssmarthost.net ~all
-    octodns:
-      cloudflare:
-        auto-ttl: true
 '_dmarc':
+  octodns:
+    cloudflare:
+      auto-ttl: true
   ttl: 300
   type: TXT
   values:
     - v=DMARC1\; p=none\; aspf=r\; adkim=r\;
-  octodns:
-    cloudflare:
-      auto-ttl: true
 'autoconfig':
+  octodns:
+    cloudflare:
+      auto-ttl: true
   ttl: 300
   type: A
   values:
     - 35.214.251.45
-  octodns:
-    cloudflare:
-      auto-ttl: true
 'autodiscover':
+  octodns:
+    cloudflare:
+      auto-ttl: true
   ttl: 300
   type: A
   values:
     - 35.214.251.45
-  octodns:
-    cloudflare:
-      auto-ttl: true
 'ftp':
-  ttl: 300
-  type: CNAME
-  value: quinnperry.com.
   octodns:
     cloudflare:
       auto-ttl: true
+  ttl: 300
+  type: CNAME
+  value: quinnperry.com.
 'mail':
+  octodns:
+    cloudflare:
+      auto-ttl: true
   ttl: 300
   type: CNAME
   value: quinnperry.com.
-  octodns:
-    cloudflare:
-      auto-ttl: true
 'ssh':
+  octodns:
+    cloudflare:
+      auto-ttl: true
   ttl: 300
   type: A
   values:
     - 35.214.251.45
-  octodns:
-    cloudflare:
-      auto-ttl: true
 'webmail':
+  octodns:
+    cloudflare:
+      auto-ttl: true
   ttl: 300
   type: A
   values:
     - 35.214.251.45
+'www':
   octodns:
     cloudflare:
       auto-ttl: true
-'www':
   ttl: 300
   type: CNAME
   value: earthwiseireland.github.io.
-  octodns:
-    cloudflare:
-      auto-ttl: true
